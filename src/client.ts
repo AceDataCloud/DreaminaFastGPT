@@ -131,6 +131,7 @@ export async function retrieveTasks(taskIds: string[], apiKey: string): Promise<
   if (!Array.isArray(response.items)) throw new Error('Dreamina returned an invalid task batch.');
   const found = new Map<string, TaskResult>();
   for (const raw of response.items) {
+    if (raw === null) continue;
     const item = normalizeTask(raw);
     if (!ids.includes(item.taskId) || found.has(item.taskId)) throw new Error('Dreamina returned unexpected task records.');
     found.set(item.taskId, item);

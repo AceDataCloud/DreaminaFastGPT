@@ -71,13 +71,13 @@ const batchHandler = createToolHandler({
 
 export default defineToolSet({
   manifest: {
-    pluginId: 'acedataDreamina', version: '0.1.0',
+    pluginId: 'acedataDreamina', version: '0.1.1',
     name: { en: 'Ace Data Cloud Dreamina', 'zh-CN': 'Ace Data Cloud Dreamina 视频' },
     description: {
       en: 'Create a lip-synced video from an authorized portrait and audio, then retrieve the original task.',
       'zh-CN': '使用已授权的肖像和音频生成口型视频，并查询原任务。'
     },
-    versionDescription: { en: 'Dreamina Beta generation and task lookup', 'zh-CN': 'Dreamina Beta 生成与任务查询' },
+    versionDescription: { en: 'Handle unavailable entries in batch task lookup', 'zh-CN': '修复批量查询中暂不可用的任务' },
     author: 'Ace Data Cloud', repoUrl: 'https://github.com/AceDataCloud/DreaminaFastGPT',
     tutorialUrl: 'https://github.com/AceDataCloud/DreaminaFastGPT#quick-start',
     tags: ['multimodal'], permission: []
