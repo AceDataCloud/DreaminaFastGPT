@@ -107,6 +107,16 @@ test('batch keeps requested order and missing tasks separate', async () => {
   expect(JSON.stringify(result)).not.toContain('private.example');
 });
 
+test('batch treats a null slot as an unavailable original task', async () => {
+  const pending = { id: 'task-2', trace_id: 'trace-2', finished_at: null };
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ items: [complete, null, pending], count: 3 })));
+  const result = await retrieveTasks(['task-1', 'task-404', 'task-2'], 'fixture-key');
+  expect(result.items.map(item => [item.taskId, item.status])).toEqual([
+    ['task-1', 'succeeded'], ['task-404', 'not_found'], ['task-2', 'pending']
+  ]);
+  expect(result.allSucceeded).toBe(false);
+});
+
 test('rejects duplicate input and unexpected or duplicate returned tasks', async () => {
   const fetch = vi.fn().mockResolvedValue(Response.json({ items: [complete, complete] })); vi.stubGlobal('fetch', fetch);
   await expect(retrieveTasks(['task-1', 'task-1'], 'fixture-key')).rejects.toThrow('distinct');
